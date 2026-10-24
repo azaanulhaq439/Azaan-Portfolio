@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import { FaLinkedin, FaGithub, FaEnvelope, FaPhone, FaMapMarkerAlt } from 'react-icons/fa'
 
+const NETLIFY_FORM_NAME = 'contact'
+
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
@@ -18,12 +20,39 @@ export default function Contact() {
     }))
   }
 
-  const handleSubmit = (e) => {
+  const encodeForm = (data) =>
+    Object.keys(data)
+      .map(
+        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`
+      )
+      .join('&')
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    console.log('Form submitted:', formData)
-    setSubmitted(true)
-    setFormData({ name: '', email: '', subject: '', message: '' })
-    setTimeout(() => setSubmitted(false), 3000)
+
+    try {
+      const body = encodeForm({
+        'form-name': NETLIFY_FORM_NAME,
+        'bot-field': '',
+        ...formData
+      })
+
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body
+      })
+
+      if (!response.ok) {
+        throw new Error('Form submission failed')
+      }
+
+      setSubmitted(true)
+      setFormData({ name: '', email: '', subject: '', message: '' })
+      setTimeout(() => setSubmitted(false), 3000)
+    } catch (error) {
+      console.error('Netlify form submit failed:', error)
+    }
   }
 
   return (
@@ -107,7 +136,17 @@ export default function Contact() {
           </div>
 
           <div className="card">
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              data-netlify-honeypot="bot-field"
+              onSubmit={handleSubmit}
+              className="space-y-4"
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <input type="hidden" name="bot-field" />
+
               <div>
                 <label className="block text-sm font-medium text-white mb-2">Name</label>
                 <input
