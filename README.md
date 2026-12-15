@@ -98,17 +98,25 @@ theme: {
 ## 📦 Project Structure
 
 ```
+case-studies/
+├── ubl-rozgar-referral-program/index.html
+├── jira-project-delivery-management/index.html
+├── facial-liveness-biometric-verification/index.html
+└── data-analytics-reporting/index.html
 src/
 ├── components/
 │   ├── Navbar.jsx
 │   ├── Hero.jsx
 │   ├── Experience.jsx
 │   ├── Projects.jsx
-│   ├── ProjectCard.jsx
+│   ├── CaseStudyPage.jsx
+│   ├── TechnicalProjects.jsx
 │   ├── Skills.jsx
 │   ├── Education.jsx
 │   ├── Contact.jsx
 │   └── Footer.jsx
+├── data/
+│   └── caseStudies.js
 ├── App.jsx
 ├── main.jsx
 └── index.css
@@ -122,15 +130,9 @@ The contact form opens a prefilled email draft in the visitor's configured email
 
 This portfolio template is free to use and modify. Feel free to customize it for your own professional use.
 
-## 💡 Tips for Success
+## Portfolio Assets
 
-1. **Add a Real Photo** - Replace the placeholder in Hero section
-2. **Update Contact Info** - Replace example email and phone
-3. **Add Real Projects** - Update projects with your actual work
-4. **Customize Colors** - Match your brand identity
-5. **Add Your Resume** - Create a public resume PDF link
-6. **Social Links** - Update GitHub, LinkedIn, etc.
-7. **Test Mobile** - Ensure it looks great on all devices
+The profile image and resume PDF are served from `public/`. Set `VITE_BASE_PATH` when building for a repository subpath; local asset and case-study links use Vite's configured base URL.
 
 ---
 
