@@ -5,7 +5,7 @@ A modern, recruiter-focused portfolio website built with React and Tailwind CSS.
 ## 🎯 Features
 
 - **Modern Dark Theme** - Professional, minimal design optimized for recruiting
-- **Recruiter-Friendly** - Scans in 10 seconds with clear impact statements
+- **Recruiter-Friendly** - Product delivery positioning with a clearly stated current designation
 - **Fully Responsive** - Perfect on mobile, tablet, and desktop
 - **Performance Optimized** - Fast load times with modern tooling
 - **Component-Based** - Reusable React components with clean architecture
@@ -13,12 +13,13 @@ A modern, recruiter-focused portfolio website built with React and Tailwind CSS.
 ## 📋 Sections Included
 
 1. **Navbar** - Sticky header with navigation and CTA buttons
-2. **Hero Section** - Personal introduction with headline and quick stats
+2. **Hero Section** - Professional introduction, current designation, social links, and resume download
 3. **Experience** - Detailed work history with key accomplishments
-4. **Projects** - 4 featured projects with impact statements
-5. **Skills** - Technical skills, tools, and core strengths
-6. **Education** - Academic background and certifications
-7. **Contact** - Contact form, social links, and location
+4. **Case Studies** - Four detailed product and project delivery pages with clean URLs
+5. **Technical Projects** - A separate section for four technical projects
+6. **Skills** - Six capability categories
+7. **Education** - Academic background and certifications
+8. **Contact** - Email, phone, social links, resume, and an email-draft form
 
 ## 🛠️ Tech Stack
 
@@ -49,7 +50,7 @@ npm run build
 npm run preview
 ```
 
-The site will be available at `http://localhost:5173`
+Vite prints the local URL when the development server starts. Each case study is also available directly under `/case-studies/`.
 
 ## 📝 Customization
 
@@ -59,7 +60,9 @@ Edit the following files to add your information:
 - **Navbar.jsx** - Email, phone, and contact links
 - **Hero.jsx** - Name, headline, and profile image
 - **Experience.jsx** - Add/edit work history
-- **Projects.jsx** - Update portfolio projects
+- **src/data/caseStudies.js** - Update case-study narratives and tools
+- **Projects.jsx** - Update case-study cards
+- **TechnicalProjects.jsx** - Update technical-project summaries and stacks
 - **Skills.jsx** - Add/remove skills
 - **Education.jsx** - Academic credentials
 - **Contact.jsx** - Contact methods and social links
@@ -111,12 +114,9 @@ src/
 └── index.css
 ```
 
-## 🚀 Performance Tips
+## Contact Form
 
-- Images are optimized for web
-- CSS is purged for production (Tailwind)
-- Code splitting with Vite
-- Smooth scrolling for better UX
+The contact form opens a prefilled email draft in the visitor's configured email application. It does not claim that a message was sent; a server-side form service can be added later if one is configured.
 
 ## 📄 License
 

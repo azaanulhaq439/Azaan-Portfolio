@@ -3,31 +3,19 @@ import { FaLinkedin, FaGithub, FaEnvelope, FaPhone, FaMapMarkerAlt, FaDownload }
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
-  const [submitted, setSubmitted] = useState(false)
+  const [statusMessage, setStatusMessage] = useState('')
 
   const handleChange = (event) => {
     const { name, value } = event.target
     setFormData((current) => ({ ...current, [name]: value }))
   }
 
-  const encodeForm = (data) => Object.keys(data).map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`).join('&')
-
-  const handleSubmit = async (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault()
-
-    try {
-      const response = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: encodeForm({ 'form-name': 'contact', 'bot-field': '', ...formData })
-      })
-      if (!response.ok) throw new Error('Form submission failed')
-      setSubmitted(true)
-      setFormData({ name: '', email: '', subject: '', message: '' })
-      window.setTimeout(() => setSubmitted(false), 4000)
-    } catch (error) {
-      console.error('Netlify form submit failed:', error)
-    }
+    const body = `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+    const query = new URLSearchParams({ subject: formData.subject, body })
+    window.location.href = `mailto:azaanulhaq439@gmail.com?${query.toString()}`
+    setStatusMessage('Your email application should open with a draft to review and send. If it does not open, use the direct email link.')
   }
 
   return (
@@ -61,22 +49,20 @@ export default function Contact() {
               <div className="flex flex-wrap gap-3">
                 <a href="https://www.linkedin.com/in/azaan-ul-haq/" target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-700 px-3 text-sm text-slate-300 hover:border-accent/50 hover:text-accent"><FaLinkedin /> LinkedIn</a>
                 <a href="https://github.com/azaanulhaq439" target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-700 px-3 text-sm text-slate-300 hover:border-accent/50 hover:text-accent"><FaGithub /> GitHub</a>
-                <a href="/Azaan_Ul_Haq_Resume.pdf" download className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-700 px-3 text-sm text-slate-300 hover:border-accent/50 hover:text-accent"><FaDownload /> Resume</a>
+                <a href={`${import.meta.env.BASE_URL}Azaan_Ul_Haq_Resume.pdf`} download="Azaan-Ul-Haq-Resume.pdf" className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-700 px-3 text-sm text-slate-300 hover:border-accent/50 hover:text-accent"><FaDownload /> Resume</a>
               </div>
             </div>
           </div>
 
-          <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={handleSubmit} className="grid gap-4 rounded-xl border border-slate-700/80 bg-secondary/50 p-6">
-            <input type="hidden" name="form-name" value="contact" />
-            <input type="hidden" name="bot-field" />
+          <form name="contact" onSubmit={handleSubmit} className="grid gap-4 rounded-xl border border-slate-700/80 bg-secondary/50 p-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="text-sm font-medium text-white">Name<input type="text" name="name" value={formData.name} onChange={handleChange} required className="input-field mt-2" placeholder="Your full name" /></label>
               <label className="text-sm font-medium text-white">Email<input type="email" name="email" value={formData.email} onChange={handleChange} required className="input-field mt-2" placeholder="you@example.com" /></label>
             </div>
             <label className="text-sm font-medium text-white">Subject<input type="text" name="subject" value={formData.subject} onChange={handleChange} required className="input-field mt-2" placeholder="Opportunity or collaboration" /></label>
             <label className="text-sm font-medium text-white">Message<textarea name="message" value={formData.message} onChange={handleChange} required rows="5" className="input-field mt-2 resize-none" placeholder="Share a little about your message" /></label>
-            {submitted && <p className="rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-400">Message received. Thank you for reaching out.</p>}
-            <button type="submit" className="btn-primary w-full py-3 text-base font-semibold">Send Message</button>
+            {statusMessage && <p role="status" aria-live="polite" className="rounded-lg border border-slate-700 bg-primary/60 px-4 py-3 text-sm leading-6 text-slate-300">{statusMessage}</p>}
+            <button type="submit" className="btn-primary w-full py-3 text-base font-semibold">Create Email Draft</button>
           </form>
         </div>
       </div>

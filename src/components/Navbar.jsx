@@ -6,9 +6,13 @@ const navItems = [
   { label: 'About', id: 'about' },
   { label: 'Experience', id: 'experience' },
   { label: 'Projects', id: 'projects' },
+  { label: 'Technical', id: 'technical-projects' },
   { label: 'Skills', id: 'skills' },
+  { label: 'Education', id: 'education' },
   { label: 'Contact', id: 'contact' }
 ]
+
+const baseUrl = import.meta.env.BASE_URL
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -22,7 +26,12 @@ export default function Navbar() {
   }, [])
 
   const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const section = document.getElementById(id)
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    } else {
+      window.location.href = `${import.meta.env.BASE_URL}#${id}`
+    }
     setIsOpen(false)
   }
 
@@ -49,7 +58,7 @@ export default function Navbar() {
             <span className="hidden text-sm font-semibold text-white sm:block">Azaan Ul Haq</span>
           </button>
 
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-1 lg:flex">
             {navItems.map((item) => (
               <button
                 key={item.id}
@@ -62,10 +71,10 @@ export default function Navbar() {
             ))}
           </div>
 
-          <div className="hidden items-center md:flex">
+          <div className="hidden items-center lg:flex">
             <a
-              href="/Azaan_Ul_Haq_Resume.pdf"
-              download
+              href={`${baseUrl}Azaan_Ul_Haq_Resume.pdf`}
+              download="Azaan-Ul-Haq-Resume.pdf"
               className="inline-flex items-center gap-2 rounded-lg border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent transition-all hover:border-accent hover:bg-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <FaDownload size={13} />
@@ -76,7 +85,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setIsOpen((open) => !open)}
-            className="rounded-lg p-2 text-slate-300 transition-colors hover:bg-secondary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden"
+            className="rounded-lg p-2 text-slate-300 transition-colors hover:bg-secondary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:hidden"
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -87,8 +96,8 @@ export default function Navbar() {
 
         <div
           id="mobile-navigation"
-          className={`overflow-hidden border-t border-slate-800 transition-all duration-300 md:hidden ${
-            isOpen ? 'max-h-[420px] pb-4 opacity-100' : 'max-h-0 opacity-0'
+          className={`overflow-hidden border-t border-slate-800 transition-all duration-300 lg:hidden ${
+            isOpen ? 'max-h-[560px] pb-4 opacity-100' : 'max-h-0 opacity-0'
           }`}
         >
           <div className="grid gap-1 pt-3">
@@ -103,8 +112,8 @@ export default function Navbar() {
               </button>
             ))}
             <a
-              href="/Azaan_Ul_Haq_Resume.pdf"
-              download
+              href={`${baseUrl}Azaan_Ul_Haq_Resume.pdf`}
+              download="Azaan-Ul-Haq-Resume.pdf"
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-white"
             >
               <FaDownload size={13} /> Download Resume

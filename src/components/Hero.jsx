@@ -1,6 +1,8 @@
 import React from 'react'
 import { FaArrowRight, FaDownload, FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa'
 
+const baseUrl = import.meta.env.BASE_URL
+
 const socialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/azaan-ul-haq/', icon: FaLinkedin },
   { label: 'GitHub', href: 'https://github.com/azaanulhaq439', icon: FaGithub },
@@ -37,6 +39,10 @@ export default function Hero() {
               Product Owner | Agile Delivery | Technical Project Management
             </p>
 
+            <p className="mt-3 text-sm font-medium text-slate-400">
+              Current designation: Science & Engineering Associate at UBL
+            </p>
+
             <p className="mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
               I bridge business requirements and technology to deliver digital products, coordinate cross-functional teams, and transform complex operational challenges into scalable solutions.
             </p>
@@ -61,8 +67,8 @@ export default function Hero() {
                 View My Work <FaArrowRight size={14} />
               </button>
               <a
-                href="/Azaan_Ul_Haq_Resume.pdf"
-                download
+                href={`${baseUrl}Azaan_Ul_Haq_Resume.pdf`}
+                download="Azaan-Ul-Haq-Resume.pdf"
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-600 bg-secondary/40 px-6 py-3 text-base font-semibold text-white transition-all hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <FaDownload size={14} /> Download Resume
@@ -87,7 +93,7 @@ export default function Hero() {
           </div>
 
           <div className="home-img mx-auto flex items-center justify-center mt-8 lg:mx-0 lg:ml-auto lg:mt-0">
-            <img src="/profilepic.jpeg" alt="Azaan Ul Haq" loading="eager" />
+            <img src={`${baseUrl}profilepic.jpeg`} alt="Azaan Ul Haq" loading="eager" />
           </div>
         </div>
       </div>
