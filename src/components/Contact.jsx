@@ -1,222 +1,83 @@
 import React, { useState } from 'react'
-import { FaLinkedin, FaGithub, FaEnvelope, FaPhone, FaMapMarkerAlt } from 'react-icons/fa'
-
-const NETLIFY_FORM_NAME = 'contact'
+import { FaLinkedin, FaGithub, FaEnvelope, FaPhone, FaMapMarkerAlt, FaDownload } from 'react-icons/fa'
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  })
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
 
-  const handleChange = (e) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value
-    }))
+  const handleChange = (event) => {
+    const { name, value } = event.target
+    setFormData((current) => ({ ...current, [name]: value }))
   }
 
-  const encodeForm = (data) =>
-    Object.keys(data)
-      .map(
-        (key) => `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`
-      )
-      .join('&')
+  const encodeForm = (data) => Object.keys(data).map((key) => `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`).join('&')
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
+  const handleSubmit = async (event) => {
+    event.preventDefault()
 
     try {
-      const body = encodeForm({
-        'form-name': NETLIFY_FORM_NAME,
-        'bot-field': '',
-        ...formData
-      })
-
       const response = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body
+        body: encodeForm({ 'form-name': 'contact', 'bot-field': '', ...formData })
       })
-
-      if (!response.ok) {
-        throw new Error('Form submission failed')
-      }
-
+      if (!response.ok) throw new Error('Form submission failed')
       setSubmitted(true)
       setFormData({ name: '', email: '', subject: '', message: '' })
-      setTimeout(() => setSubmitted(false), 3000)
+      window.setTimeout(() => setSubmitted(false), 4000)
     } catch (error) {
       console.error('Netlify form submit failed:', error)
     }
   }
 
   return (
-    <section id="contact" className="section-padding bg-secondary/50">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="section-title">Get in Touch</h2>
+    <section id="contact" className="section-padding bg-secondary/30">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-10 max-w-3xl">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-accent">Contact</p>
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Let's Connect and Build Something Meaningful</h2>
+          <p className="mt-4 leading-7 text-slate-400">I'm always interested in connecting with professionals, exploring opportunities in Product Management and Project Delivery, and collaborating on technology-driven initiatives.</p>
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <div>
-            <p className="text-lg text-slate-300 mb-8 leading-relaxed">
-              Open to opportunities and collaborations. Whether you have a project in mind or just want to chat about
-              tech, automation, and product, feel free to reach out.
-            </p>
-
-            <div className="space-y-6 mb-10">
+        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="rounded-xl border border-slate-700/80 bg-primary/35 p-6">
+            <div className="space-y-5">
+              <a href="mailto:azaanulhaq439@gmail.com" className="flex items-start gap-4 rounded-lg text-slate-300 transition-colors hover:text-accent">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent"><FaEnvelope size={15} /></span>
+                <span><span className="block text-sm font-semibold text-white">Email</span><span className="mt-1 block text-sm break-all">azaanulhaq439@gmail.com</span></span>
+              </a>
+              <a href="tel:+923209359822" className="flex items-start gap-4 rounded-lg text-slate-300 transition-colors hover:text-accent">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent"><FaPhone size={15} /></span>
+                <span><span className="block text-sm font-semibold text-white">Phone</span><span className="mt-1 block text-sm">+92 320 9359822</span></span>
+              </a>
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <FaEnvelope className="text-accent text-lg" />
-                </div>
-                <div>
-                  <p className="font-medium text-white mb-1">Email</p>
-                  <a href="mailto:azaanulhaq439@gmail.com" className="text-accent hover:text-accent-hover transition-colors break-all">
-                    azaanulhaq439@gmail.com
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <FaPhone className="text-accent text-lg" />
-                </div>
-                <div>
-                  <p className="font-medium text-white mb-1">Phone</p>
-                  <a href="tel:+923209359822" className="text-accent hover:text-accent-hover transition-colors">
-                    +92 (320) 9359822
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <FaMapMarkerAlt className="text-accent text-lg" />
-                </div>
-                <div>
-                  <p className="font-medium text-white mb-1">Location</p>
-                  <p className="text-slate-300">Islamabad, Pakistan</p>
-                </div>
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent"><FaMapMarkerAlt size={15} /></span>
+                <span><span className="block text-sm font-semibold text-white">Location</span><span className="mt-1 block text-sm text-slate-300">Islamabad, Pakistan</span></span>
               </div>
             </div>
 
-            <div className="pt-8 border-t border-slate-700">
-              <p className="text-sm text-slate-400 mb-4 uppercase tracking-wide">Connect on</p>
-              <div className="flex gap-4">
-                <a
-                  href="https://www.linkedin.com/in/azaan-ul-haq/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center text-accent hover:bg-accent hover:text-white transition-colors"
-                  title="LinkedIn"
-                >
-                  <FaLinkedin size={20} />
-                </a>
-                <a
-                  href="https://github.com/azaanulhaq439"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center text-accent hover:bg-accent hover:text-white transition-colors"
-                  title="GitHub"
-                >
-                  <FaGithub size={20} />
-                </a>
-                <a
-                  href="mailto:azaanulhaq439@gmail.com"
-                  className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center text-accent hover:bg-accent hover:text-white transition-colors"
-                  title="Email"
-                >
-                  <FaEnvelope size={20} />
-                </a>
+            <div className="mt-8 border-t border-slate-700 pt-6">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Professional links</p>
+              <div className="flex flex-wrap gap-3">
+                <a href="https://www.linkedin.com/in/azaan-ul-haq/" target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-700 px-3 text-sm text-slate-300 hover:border-accent/50 hover:text-accent"><FaLinkedin /> LinkedIn</a>
+                <a href="https://github.com/azaanulhaq439" target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-700 px-3 text-sm text-slate-300 hover:border-accent/50 hover:text-accent"><FaGithub /> GitHub</a>
+                <a href="/Azaan_Ul_Haq_Resume.pdf" download className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-700 px-3 text-sm text-slate-300 hover:border-accent/50 hover:text-accent"><FaDownload /> Resume</a>
               </div>
             </div>
           </div>
 
-          <div className="card">
-            <form
-              name="contact"
-              method="POST"
-              data-netlify="true"
-              data-netlify-honeypot="bot-field"
-              onSubmit={handleSubmit}
-              className="space-y-4"
-            >
-              <input type="hidden" name="form-name" value="contact" />
-              <input type="hidden" name="bot-field" />
-
-              <div>
-                <label className="block text-sm font-medium text-white mb-2">Name</label>
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="input-field"
-                  placeholder="Your full name"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-white mb-2">Email</label>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="input-field"
-                  placeholder="your@email.com"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-white mb-2">Subject</label>
-                <input
-                  type="text"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  className="input-field"
-                  placeholder="What's this about?"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-white mb-2">Message</label>
-                <textarea
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows="5"
-                  className="input-field resize-none"
-                  placeholder="Your message..."
-                />
-              </div>
-
-              {submitted && (
-                <div className="p-4 bg-green-500/10 border border-green-500/30 rounded-lg">
-                  <p className="text-green-400 font-medium">Message received! I&apos;ll get back soon.</p>
-                </div>
-              )}
-
-              <button
-                type="submit"
-                className="w-full btn-primary text-lg py-3 font-semibold"
-              >
-                Send Message
-              </button>
-
-              <p className="text-xs text-slate-500 text-center">
-                Typically reply within 24 hours. Open to opportunities.
-              </p>
-            </form>
-          </div>
+          <form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={handleSubmit} className="grid gap-4 rounded-xl border border-slate-700/80 bg-secondary/50 p-6">
+            <input type="hidden" name="form-name" value="contact" />
+            <input type="hidden" name="bot-field" />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="text-sm font-medium text-white">Name<input type="text" name="name" value={formData.name} onChange={handleChange} required className="input-field mt-2" placeholder="Your full name" /></label>
+              <label className="text-sm font-medium text-white">Email<input type="email" name="email" value={formData.email} onChange={handleChange} required className="input-field mt-2" placeholder="you@example.com" /></label>
+            </div>
+            <label className="text-sm font-medium text-white">Subject<input type="text" name="subject" value={formData.subject} onChange={handleChange} required className="input-field mt-2" placeholder="Opportunity or collaboration" /></label>
+            <label className="text-sm font-medium text-white">Message<textarea name="message" value={formData.message} onChange={handleChange} required rows="5" className="input-field mt-2 resize-none" placeholder="Share a little about your message" /></label>
+            {submitted && <p className="rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-400">Message received. Thank you for reaching out.</p>}
+            <button type="submit" className="btn-primary w-full py-3 text-base font-semibold">Send Message</button>
+          </form>
         </div>
       </div>
     </section>

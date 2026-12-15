@@ -1,82 +1,85 @@
 import React from 'react'
-import { FaBriefcase } from 'react-icons/fa'
+import { FaBriefcase, FaMapMarkerAlt } from 'react-icons/fa'
+
+const experiences = [
+  {
+    title: 'Science & Engineering Associate',
+    company: 'United Bank Limited (UBL)',
+    department: 'Information Technology Group — Innovation & Creative Technology',
+    period: '2025 – Present',
+    location: 'Islamabad, Pakistan',
+    highlights: [
+      'Support digital product delivery through Agile methodologies, Jira, and Confluence.',
+      'Translate business requirements into user stories, functional requirements, and delivery tasks.',
+      'Coordinate with Product Owners, developers, QA teams, and vendors to track progress and dependencies.',
+      'Support backlog management, sprint visibility, release planning, and go-live coordination.',
+      'Coordinate UAT activities, facilitate walkthroughs, and track testing feedback to closure.',
+      'Prepare status reports, dashboards, and stakeholder updates to improve delivery transparency.'
+    ]
+  },
+  {
+    title: 'IT Officer',
+    company: 'Ezdaan Associates SMC Pvt. Ltd.',
+    department: 'Information Technology',
+    period: '2024 – 2025',
+    location: 'Islamabad, Pakistan',
+    highlights: [
+      'Supported IT infrastructure and system administration.',
+      'Performed network troubleshooting and technical support.',
+      'Assisted with system deployment, monitoring, and maintenance.',
+      'Supported backup, disaster recovery, and business continuity activities.',
+      'Coordinated hardware maintenance and vendor-related technical activities.',
+      'Prepared technical documentation and supported end users.'
+    ]
+  },
+  {
+    title: 'MERN Stack Developer',
+    company: 'Actim Solutions Pvt. Ltd.',
+    department: 'Software Development',
+    period: '2023 – 2024',
+    location: 'Pakistan',
+    highlights: [
+      'Developed full-stack applications using React, Node.js, Express, and MongoDB.',
+      'Built and integrated REST APIs.',
+      'Implemented authentication and authorization functionality.',
+      'Developed responsive user interfaces and database-driven features.',
+      'Used Git and Agile development practices.'
+    ]
+  }
+]
 
 export default function Experience() {
-  const experiences = [
-    {
-      title: 'Science & Engineering Associate',
-      company: 'UBL (United Bank Limited)',
-      period: '2025 – Present',
-      location: 'Islamabad, Pakistan',
-      highlights: [
-        'Agile product delivery using Jira & Confluence workflows',
-        'User story creation and requirements analysis',
-        'Squad tracking, visibility, and cross-functional coordination',
-        'Automation & digitization initiatives for operational efficiency',
-        'UAT (User Acceptance Testing) coordination and go-live management',
-        'Stakeholder management and requirement documentation'
-      ]
-    },
-    {
-      title: 'IT Officer',
-      company: 'Ezdaan Associates SMC Pvt Ltd',
-      period: '2024 – 2025',
-      location: 'Islamabad, Pakistan',
-      highlights: [
-        'IT infrastructure management and system administration',
-        'Network troubleshooting and technical support',
-        'Data backup, disaster recovery, and business continuity planning',
-        'Software deployment and system monitoring',
-        'Hardware maintenance and vendor coordination',
-        'User training and documentation'
-      ]
-    },
-    {
-      title: 'MERN Stack Developer',
-      company: 'Actim Solutions Pvt Ltd',
-      period: '2023 – 2024',
-      location: 'Islamabad, Pakistan',
-      highlights: [
-        'Full-stack development with React, Node.js, and MongoDB',
-        'REST API design and implementation',
-        'Database optimization and query performance',
-        'Authentication and authorization systems',
-        'Responsive web design and UI/UX implementation',
-        'Git version control and Agile development practices'
-      ]
-    }
-  ]
-
   return (
-    <section id="experience" className="section-padding bg-secondary/50">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="section-title">Experience</h2>
-        
-        <div className="space-y-8">
-          {experiences.map((job, index) => (
-            <div key={index} className="card group">
-              <div className="flex items-start gap-4 mb-4">
-                <div className="flex-shrink-0 w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center group-hover:bg-accent/20 transition-colors">
-                  <FaBriefcase className="text-accent text-lg" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
-                    <h3 className="text-xl font-bold text-white">{job.title}</h3>
-                    <span className="text-sm text-accent font-medium">{job.period}</span>
-                  </div>
-                  <p className="text-slate-300 font-medium">{job.company}</p>
-                  <p className="text-slate-500 text-sm">{job.location}</p>
-                </div>
-              </div>
+    <section id="experience" className="section-padding bg-secondary/30">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-10">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-accent">Career Experience</p>
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Professional Experience</h2>
+        </div>
 
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 list-disc list-inside">
-                {job.highlights.map((highlight, idx) => (
-                  <li key={idx} className="text-slate-300 text-sm leading-relaxed pl-2">
-                    {highlight}
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <div className="relative space-y-5 before:absolute before:bottom-8 before:left-[23px] before:top-8 before:hidden before:w-px before:bg-slate-700 md:before:block">
+          {experiences.map((job) => (
+            <article key={`${job.company}-${job.title}`} className="relative grid gap-5 rounded-xl border border-slate-700/80 bg-primary/35 p-5 sm:p-6 md:grid-cols-[220px_1fr] md:pl-16">
+              <div className="absolute left-[-1px] top-7 hidden h-12 w-12 items-center justify-center rounded-full border border-slate-700 bg-primary md:flex">
+                <FaBriefcase className="text-accent" size={16} />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-accent">{job.period}</p>
+                <p className="mt-3 flex items-center gap-2 text-sm text-slate-400"><FaMapMarkerAlt size={12} />{job.location}</p>
+              </div>
+              <div>
+                <h3 className="text-xl font-bold text-white">{job.title}</h3>
+                <p className="mt-1 font-semibold text-slate-200">{job.company}</p>
+                <p className="mt-1 text-sm text-slate-500">{job.department}</p>
+                <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+                  {job.highlights.map((highlight) => (
+                    <li key={highlight} className="text-sm leading-6 text-slate-300 before:mr-2 before:text-accent before:content-['•']">
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
           ))}
         </div>
       </div>

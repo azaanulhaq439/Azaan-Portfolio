@@ -1,87 +1,34 @@
 import React from 'react'
-import { FaCode, FaTools, FaLightbulb } from 'react-icons/fa'
+
+const skillCategories = [
+  { title: 'Product Management', skills: ['Product Thinking', 'Requirements Analysis', 'User Stories', 'Product Backlog', 'Functional Requirements', 'Customer Journey Understanding'] },
+  { title: 'Project Management', skills: ['Project Coordination', 'Delivery Tracking', 'Release Planning', 'Risk & Dependency Tracking', 'Stakeholder Management', 'Vendor Coordination'] },
+  { title: 'Agile & Collaboration', skills: ['Scrum', 'Kanban', 'Sprint Planning', 'Jira', 'Confluence', 'Azure DevOps'] },
+  { title: 'Business Analysis & Testing', skills: ['Process Mapping', 'Requirements Documentation', 'UAT Coordination', 'Acceptance Criteria', 'Functional Testing Support'] },
+  { title: 'Data & Analytics', skills: ['SQL', 'Excel', 'Tableau', 'Data Analysis'] },
+  { title: 'Technical Skills', skills: ['JavaScript', 'React', 'Node.js', 'Express.js', 'Python', 'REST APIs', 'MongoDB', 'HTML/CSS', 'Tailwind CSS', 'Git'] }
+]
 
 export default function Skills() {
-  const skillCategories = [
-    {
-      icon: FaCode,
-      title: 'Technical Skills',
-      skills: [
-        'React.js & React Hooks',
-        'Node.js & Express',
-        'Python & Tkinter',
-        'MongoDB & SQL',
-        'REST APIs',
-        'HTML/CSS/Tailwind',
-        'JavaScript ES6+',
-        'Git & Version Control'
-      ]
-    },
-    {
-      icon: FaTools,
-      title: 'Tools & Platforms',
-      skills: [
-        'Jira & Confluence',
-        'Azure DevOps',
-        'GitHub & GitLab',
-        'VS Code',
-        'Postman (API Testing)',
-        'MongoDB Atlas',
-        'Firebase',
-        'Docker (Basic)'
-      ]
-    },
-    {
-      icon: FaLightbulb,
-      title: 'Core Strengths',
-      skills: [
-        'Agile/Scrum Methodology',
-        'Product Thinking',
-        'Automation & Optimization',
-        'Stakeholder Communication',
-        'Problem Solving',
-        'System Design',
-        'Digital Transformation',
-        'Technical Documentation'
-      ]
-    }
-  ]
-
   return (
-    <section id="skills" className="section-padding bg-secondary/50">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="section-title">Skills & Expertise</h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {skillCategories.map((category, index) => {
-            const Icon = category.icon
-            return (
-              <div key={index} className="card">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
-                    <Icon className="text-accent text-xl" />
-                  </div>
-                  <h3 className="text-lg font-bold text-white">{category.title}</h3>
-                </div>
-
-                <ul className="space-y-3">
-                  {category.skills.map((skill, idx) => (
-                    <li key={idx} className="flex items-center gap-3">
-                      <span className="w-2 h-2 bg-accent rounded-full"></span>
-                      <span className="text-slate-300">{skill}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )
-          })}
+    <section id="skills" className="section-padding bg-secondary/30">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-10">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-accent">Capabilities</p>
+          <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Skills & Tools</h2>
         </div>
 
-        {/* Additional Skills Context */}
-        <div className="mt-12 p-6 border border-accent/30 rounded-lg bg-accent/5">
-          <p className="text-slate-300 leading-relaxed">
-            <span className="text-accent font-semibold">Specialization:</span> Product-driven engineering with focus on automation, agile delivery, and digital transformation in enterprise environments. Experienced in banking sector with strong understanding of compliance, security, and operational requirements.
-          </p>
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {skillCategories.map((category) => (
+            <article key={category.title} className="card">
+              <h3 className="mb-5 border-b border-slate-700 pb-4 text-base font-semibold text-white">{category.title}</h3>
+              <ul className="grid gap-3">
+                {category.skills.map((skill) => (
+                  <li key={skill} className="text-sm text-slate-300 before:mr-2 before:text-accent before:content-['•']">{skill}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
       </div>
     </section>

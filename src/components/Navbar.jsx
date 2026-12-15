@@ -1,135 +1,116 @@
-import React, { useState } from 'react'
-import { FaEnvelope, FaPhone } from 'react-icons/fa'
+import React, { useEffect, useState } from 'react'
+import { FaBars, FaTimes, FaDownload, FaEnvelope, FaPhone } from 'react-icons/fa'
+
+const navItems = [
+  { label: 'Home', id: 'home' },
+  { label: 'About', id: 'about' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Contact', id: 'contact' }
+]
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 24)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   const scrollToSection = (id) => {
-    const element = document.getElementById(id)
-    element?.scrollIntoView({ behavior: 'smooth' })
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     setIsOpen(false)
   }
 
   return (
-    <nav className="fixed top-0 w-full bg-primary/95 backdrop-blur-sm border-b border-slate-700 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <div className="flex-shrink-0">
-            <button
-              onClick={() => scrollToSection('home')}
-              className="text-white font-bold text-xl hover:text-accent transition-colors"
+    <nav
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
+        scrolled
+          ? 'border-slate-800/90 bg-primary/95 shadow-lg shadow-slate-950/10 backdrop-blur-xl'
+          : 'border-transparent bg-primary/70 backdrop-blur-md'
+      }`}
+      aria-label="Primary navigation"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between lg:h-18">
+          <button
+            type="button"
+            onClick={() => scrollToSection('home')}
+            className="group flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            aria-label="Go to home section"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-accent/40 bg-accent/10 text-sm font-bold tracking-tight text-accent transition-colors group-hover:bg-accent group-hover:text-white">
+              AU
+            </span>
+            <span className="hidden text-sm font-semibold text-white sm:block">Azaan Ul Haq</span>
+          </button>
+
+          <div className="hidden items-center gap-1 md:flex">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className="rounded-md px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="hidden items-center md:flex">
+            <a
+              href="/Azaan_Ul_Haq_Resume.pdf"
+              download
+              className="inline-flex items-center gap-2 rounded-lg border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent transition-all hover:border-accent hover:bg-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              AUH
-            </button>
-          </div>
-
-          <div className="hidden md:flex items-center gap-8">
-            <button onClick={() => scrollToSection('about')} className="text-slate-300 hover:text-white transition-colors">
-              About
-            </button>
-            <button onClick={() => scrollToSection('experience')} className="text-slate-300 hover:text-white transition-colors">
-              Experience
-            </button>
-            <button onClick={() => scrollToSection('projects')} className="text-slate-300 hover:text-white transition-colors">
-              Projects
-            </button>
-            <button onClick={() => scrollToSection('skills')} className="text-slate-300 hover:text-white transition-colors">
-              Skills
-            </button>
-            <button onClick={() => scrollToSection('education')} className="text-slate-300 hover:text-white transition-colors">
-              Education & Certifications
-            </button>
-            <button onClick={() => scrollToSection('contact')} className="text-slate-300 hover:text-white transition-colors">
-              Contact
-            </button>
-          </div>
-
-          <div className="hidden lg:flex items-center gap-4">
-            <a href="mailto:azaanulhaq439@gmail.com" className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-sm">
-              <FaEnvelope size={16} />
-              <span>Email</span>
+              <FaDownload size={13} />
+              Resume
             </a>
-            <a href="tel:+923209359822" className="flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-sm">
-              <FaPhone size={16} />
-              <span>Call</span>
-            </a>
-            <button onClick={() => scrollToSection('contact')} className="btn-primary text-sm">
-              Get in Touch
-            </button>
           </div>
 
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-slate-300 hover:text-white p-2"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d={isOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'}
-                />
-              </svg>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
+            className="rounded-lg p-2 text-slate-300 transition-colors hover:bg-secondary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden"
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          >
+            {isOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
+          </button>
         </div>
 
-        {isOpen && (
-          <div className="md:hidden pb-6 border-t border-slate-700 space-y-1">
-            <button
-              onClick={() => scrollToSection('about')}
-              className="block w-full text-left px-4 py-3 text-slate-300 hover:text-white hover:bg-secondary/50 transition-colors rounded-md"
-            >
-              About
-            </button>
-            <button
-              onClick={() => scrollToSection('experience')}
-              className="block w-full text-left px-4 py-3 text-slate-300 hover:text-white hover:bg-secondary/50 transition-colors rounded-md"
-            >
-              Experience
-            </button>
-            <button
-              onClick={() => scrollToSection('projects')}
-              className="block w-full text-left px-4 py-3 text-slate-300 hover:text-white hover:bg-secondary/50 transition-colors rounded-md"
-            >
-              Projects
-            </button>
-            <button
-              onClick={() => scrollToSection('skills')}
-              className="block w-full text-left px-4 py-3 text-slate-300 hover:text-white hover:bg-secondary/50 transition-colors rounded-md"
-            >
-              Skills
-            </button>
-            <button
-              onClick={() => scrollToSection('education')}
-              className="block w-full text-left px-4 py-3 text-slate-300 hover:text-white hover:bg-secondary/50 transition-colors rounded-md"
-            >
-              Education & Certifications
-            </button>
-            <button
-              onClick={() => scrollToSection('contact')}
-              className="block w-full text-left px-4 py-3 text-slate-300 hover:text-white hover:bg-secondary/50 transition-colors rounded-md"
-            >
-              Contact
-            </button>
-
-            <div className="px-4 pt-4 flex flex-col gap-3 border-t border-slate-700 mt-4">
-              <a
-                href="mailto:azaanulhaq439@gmail.com"
-                className="btn-primary text-sm py-2.5 text-center w-full"
+        <div
+          id="mobile-navigation"
+          className={`overflow-hidden border-t border-slate-800 transition-all duration-300 md:hidden ${
+            isOpen ? 'max-h-[420px] pb-4 opacity-100' : 'max-h-0 opacity-0'
+          }`}
+        >
+          <div className="grid gap-1 pt-3">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-300 transition-colors hover:bg-secondary hover:text-white"
               >
-                Email
-              </a>
-              <a
-                href="tel:+923209359822"
-                className="btn-secondary text-sm py-2.5 text-center w-full"
-              >
-                Call
-              </a>
-            </div>
+                {item.label}
+              </button>
+            ))}
+            <a
+              href="/Azaan_Ul_Haq_Resume.pdf"
+              download
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-3 text-sm font-semibold text-white"
+            >
+              <FaDownload size={13} /> Download Resume
+            </a>
           </div>
-        )}
+        </div>
       </div>
     </nav>
   )

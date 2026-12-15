@@ -1,84 +1,63 @@
 import React from 'react'
-import { FaCogs, FaPeopleCarry, FaShieldAlt } from 'react-icons/fa'
+import { FaListUl, FaSyncAlt, FaProjectDiagram, FaUsers } from 'react-icons/fa'
 
 const focusAreas = [
   {
-    icon: FaCogs,
-    title: 'Automation Mindset',
-    description:
-      'I enjoy finding repetitive operational work, understanding the real bottleneck, and turning it into a cleaner, faster workflow with measurable impact.'
+    icon: FaListUl,
+    title: 'Product & Requirements',
+    description: 'Requirements analysis, user stories, backlog management, and acceptance criteria.'
   },
   {
-    icon: FaPeopleCarry,
-    title: 'Cross-Functional Delivery',
-    description:
-      'My work sits at the intersection of product, engineering, operations, and business teams, helping translate requirements into solutions teams can actually ship.'
+    icon: FaSyncAlt,
+    title: 'Agile & Delivery',
+    description: 'Scrum, Kanban, Jira, sprint tracking, release coordination, and delivery visibility.'
   },
   {
-    icon: FaShieldAlt,
-    title: 'Enterprise Context',
-    description:
-      'Working in regulated environments has strengthened my focus on reliability, traceability, stakeholder alignment, and rollout readiness.'
+    icon: FaProjectDiagram,
+    title: 'Technical Understanding',
+    description: 'APIs, software development, automation, system integration, and technical analysis.'
+  },
+  {
+    icon: FaUsers,
+    title: 'Stakeholder Collaboration',
+    description: 'Cross-functional communication, vendor coordination, walkthroughs, and UAT.'
   }
 ]
 
 export default function About() {
   return (
-    <section id="about" className="section-padding">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-start">
-          <div>
-            <p className="text-sm uppercase tracking-[0.28em] text-accent mb-4">About Me</p>
-            <h2 className="section-title max-w-3xl">
-              Building practical digital solutions that make teams faster, clearer, and more effective.
-            </h2>
+    <section id="about" className="section-padding border-t border-slate-800/60">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-10 max-w-3xl">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-accent">About Me</p>
+          <h2 className="text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl">
+            Building Digital Products Through Technology, Collaboration & Execution
+          </h2>
+        </div>
 
-            <div className="space-y-5 text-slate-300 leading-relaxed max-w-3xl">
-              <p>
-                I am a Computer Science graduate and product-minded technology professional currently working as a
-                Science and Engineering Associate at UBL. My background combines software development, systems thinking,
-                and business collaboration, which helps me move comfortably between technical implementation and
-                delivery coordination.
-              </p>
-              <p>
-                Over the last few years, I have worked across automation initiatives, web development, operational
-                digitization, and user-focused product support. I am especially motivated by projects where technology
-                removes friction, improves visibility, and helps organizations scale with less manual effort.
-              </p>
-              <p>
-                I bring a hands-on approach to problem solving, whether that means refining requirements, supporting
-                UAT, improving process flow, or building the tools that make a workflow easier to manage. My goal is
-                always to create solutions that are not only functional, but dependable and useful in real-world teams.
-              </p>
-            </div>
+        <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          <div className="space-y-5 text-base leading-7 text-slate-300">
+            <p>
+              I am a Computer Science graduate and technology professional currently working at United Bank Limited (UBL), where I contribute to digital product delivery, Agile coordination, requirements analysis, and technology-driven initiatives.
+            </p>
+            <p>
+              My experience combines software development, product delivery, business collaboration, and operational automation. I work with cross-functional teams to translate business requirements into actionable tasks, coordinate testing and releases, track delivery progress, and support practical digital solutions.
+            </p>
+            <p>
+              I am particularly interested in Product Management and Project Management, where I can combine technical understanding, structured execution, and business-oriented thinking to deliver meaningful outcomes.
+            </p>
           </div>
 
-          <div className="space-y-5">
-            {focusAreas.map((area) => {
-              const Icon = area.icon
-
-              return (
-                <article key={area.title} className="card">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Icon className="text-accent text-lg" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-white mb-2">{area.title}</h3>
-                      <p className="text-slate-300 leading-relaxed text-sm">{area.description}</p>
-                    </div>
-                  </div>
-                </article>
-              )
-            })}
-
-            <div className="rounded-xl border border-accent/25 bg-accent/5 p-6">
-              <p className="text-sm uppercase tracking-[0.22em] text-accent mb-3">What I Value</p>
-              <p className="text-slate-300 leading-relaxed">
-                Clear communication, ownership, thoughtful execution, and technology that solves real business
-                problems rather than adding noise.
-              </p>
-            </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {focusAreas.map(({ icon: Icon, title, description }) => (
+              <article key={title} className="card">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-accent">
+                  <Icon size={16} />
+                </div>
+                <h3 className="mb-2 text-base font-semibold text-white">{title}</h3>
+                <p className="text-sm leading-6 text-slate-400">{description}</p>
+              </article>
+            ))}
           </div>
         </div>
       </div>
